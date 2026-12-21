@@ -1,30 +1,43 @@
 # Reusable AI Toolkit Setup
 
-## What this branch adds
-- `AGENTS.md`: common entry point for Antigravity, Gemini, and other coding agents.
-- `scripts/setup-ai-toolkit.sh`: clones reusable upstream references outside the app source and installs Repomix if npm is available.
-- `.repomixignore`: excludes common credentials, local configuration, build output, and generated artifacts from Repomix bundles.
+## What this adds
+- `AGENTS.md`: shared instructions for coding agents.
+- `scripts/setup-ai-toolkit.sh`: installs the shared command-line tools and agent integrations in the Codespace user's home directory.
+- `.repomixignore`: excludes common credentials, local configuration, build output, APKs, and generated dumps from repository context bundles.
 
-## Included upstream references
-- Everything Claude Code (ECC): reusable agent roles, skills, rules, and hooks. Its native components are not automatically compatible with every agent; review and adapt selectively.
-- UI UX Pro Max: design-system and UI/UX guidance. It must not override the approved WebsiteBuilder design.
-- Superpowers: structured brainstorming, planning, debugging, and testing workflows. Check current compatibility and upstream install instructions for the agent you use.
-- Repomix: creates repository context bundles. Bundles are snapshots, can become stale, and must be checked for secrets before sharing.
+## Included tools
+- **Everything Claude Code (ECC):** cloned as a reference toolkit. Its Claude-specific hooks, commands, and plugins are not automatically enabled in Antigravity or Gemini.
+- **UI UX Pro Max:** installs its CLI and globally provisions its skill for Antigravity and Gemini when those CLIs are available.
+- **Superpowers:** installs as an Antigravity plugin and a Gemini CLI extension when those CLIs are available.
+- **Repomix:** installs its CLI for generating repository context bundles.
 
-## Install in Codespaces
-From the repository root:
+## Run in Codespaces
+Open the repository root in the Codespaces terminal and run:
+
 ```bash
 bash scripts/setup-ai-toolkit.sh
 ```
 
-The script stores upstream clones under `~/.local/share/websitebuilder-ai-toolkit/upstream`, outside the app source tree. It does not modify Java files, Android resources, Gradle files, or CI workflows. It does not automatically execute third-party hooks or extension installers.
+The script requires Node.js/npm and Git. It installs tools globally in the Codespace environment and stores upstream reference clones under `~/.local/share/websitebuilder-ai-toolkit/upstream`. It does not edit Android application source, Gradle configuration, or CI workflows.
 
-## Agent entry point
-All agents should read `AGENTS.md`, then `AI_COORDINATION.md`, `GEMINI.md`, `BUILD_PROGRESS.md`, and `AI_WORKFLOW.md`.
+After it completes, restart Antigravity/Gemini sessions so they reload their newly installed skills/extensions. Verify the tools with:
 
-## Safety
-- Review upstream READMEs, license, scripts, and permissions before enabling extensions/hooks.
-- Do not copy entire upstream repositories into this application repository.
+```bash
+repomix --version
+uipro --help
+agy --version
+gemini --version
+```
+
+If a CLI is not installed, the script reports that its agent-specific integration was skipped. Install that CLI and rerun the script.
+
+## Reuse in other repositories
+The global tools and skills are available in the same Codespace user environment, subject to the environment's persistence. Copy the small `AGENTS.md` collaboration contract into another project only after adapting its project-specific instructions. Run Repomix from the target repository and review its output before sharing.
+
+## Safety and compatibility
+- Review upstream READMEs, licenses, scripts, and permissions before enabling additional hooks or extensions.
+- Do not copy entire upstream repositories into the Android app repository.
 - Never include `.env`, signing keys, credentials, `local.properties`, customer data, or generated APKs in Repomix output.
-- Treat committed files as publicly readable; the repository visibility must be checked before adding sensitive material.
-- Keep upstream updates deliberate and inspect diffs before adopting changes.
+- This repository is public; treat every committed file as publicly readable.
+- Keep upstream updates deliberate and inspect diffs before adopting them.
+- A successful installer run does not prove that an agent extension loaded; restart the agent and verify its skill/extension list.
