@@ -1,0 +1,26 @@
+# Secrets and local credentials
+.env
+.env.*
+**/*.jks
+**/*.keystore
+**/secrets/**
+**/*token*
+**/*credential*
+**/*private_key*
+
+# Generated/build output
+.gradle/
+**/build/
+**/.idea/
+**/.vscode/
+node_modules/
+dist/
+out/
+*.apk
+*.aab
+
+# Local and potentially sensitive data
+local.properties
+*.log
+*.dump
+repomix-output.*
